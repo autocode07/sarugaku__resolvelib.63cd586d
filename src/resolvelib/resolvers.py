@@ -24,9 +24,8 @@ class RequirementsConflicted(ResolverException):
         self.criterion = criterion
 
     def __str__(self):
-        return "Requirements conflict: {}".format(
-            ", ".join(repr(r) for r in self.criterion.iter_requirement()),
-        )
+        """TODO: Implement this function"""
+        pass
 
 
 class InconsistentCandidate(ResolverException):
