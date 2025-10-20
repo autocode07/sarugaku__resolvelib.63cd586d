@@ -144,7 +144,7 @@ class ResolutionTooDeep(ResolutionError):
 State = collections.namedtuple("State", "mapping criteria")
 
 
-class Resolution(object):
+class Resolution():
     """Stateful resolution object.
 
     This is designed as a one-off object that holds information to kick start
