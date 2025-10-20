@@ -114,13 +114,23 @@ class Criterion(object):
 
         Returns the new instance, or None if we still have no valid candidates.
         """
-        incompats = list(self.incompatibilities)
-        incompats.append(candidate)
-        candidates = [c for c in self.candidates if c != candidate]
-        if not candidates:
+        # Filter out the candidate from the candidates list
+        new_candidates = [c for c in self.candidates if c != candidate]
+    
+        # If no candidates remain, return None
+        if not new_candidates:
             return None
-        criterion = type(self)(candidates, list(self.information), incompats)
-        return criterion
+    
+        # Add the candidate to incompatibilities
+        new_incompatibilities = list(self.incompatibilities)
+        new_incompatibilities.append(candidate)
+    
+        # Create and return new Criterion instance
+        return type(self)(
+            candidates=new_candidates,
+            information=list(self.information),
+            incompatibilities=new_incompatibilities
+        )
 
 
 class ResolutionError(ResolverException):
