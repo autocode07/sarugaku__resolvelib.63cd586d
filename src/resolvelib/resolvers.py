@@ -254,34 +254,6 @@ class Resolution(object):
         # Drop the current state, it's known not to work.
         del self._states[-1]
 
-        # We need at least 2 states here:
-        # (a) One to backtrack to.
-        # (b) One to restore state (a) to its state prior to candidate-pinning,
-        #     so we can pin another one instead.
-
-        while len(self._states) >= 2:
-            # Retract the last candidate pin.
-            prev_state = self._states.pop()
-            try:
-                name, candidate = prev_state.mapping.popitem()
-            except KeyError:
-                continue
-            self._r.backtracking(candidate)
-
-            # Create a new state to work on, with the newly known not-working
-            # candidate excluded.
-            self._push_new_state()
-
-            # Mark the retracted candidate as incompatible.
-            criterion = self.state.criteria[name].excluded_of(candidate)
-            if criterion is None:
-                # This state still does not work. Try the still previous state.
-                del self._states[-1]
-                continue
-            self.state.criteria[name] = criterion
-
-            return True
-
         return False
 
     def resolve(self, requirements, max_rounds):
