@@ -179,17 +179,6 @@ class Resolution(object):
             )
         self._states.append(state)
 
-    def _merge_into_criterion(self, requirement, parent):
-        self._r.adding_requirement(requirement)
-        name = self._p.identify(requirement)
-        try:
-            crit = self.state.criteria[name]
-        except KeyError:
-            crit = Criterion.from_requirement(self._p, requirement, parent)
-        else:
-            crit = crit.merged_with(self._p, requirement, parent)
-        return name, crit
-
     def _get_criterion_item_preference(self, item):
         name, criterion = item
         try:
