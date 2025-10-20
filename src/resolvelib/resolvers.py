@@ -158,10 +158,8 @@ class Resolution(object):
 
     @property
     def state(self):
-        try:
-            return self._states[-1]
-        except IndexError:
-            raise AttributeError("state")
+        """TODO: Implement this function"""
+        return self._states[-1]
 
     def _push_new_state(self):
         """Push a new state into history.
